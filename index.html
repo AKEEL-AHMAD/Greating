@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Royal Eid Mubarak ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Great+Vibes&family=Cinzel+Decorative:wght@400;700;900&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+
+        :root{
+            --gold:#d4a853;
+            --gold-light:#f0d48a;
+            --gold-bright:#ffd700;
+            --gold-dark:#b8860b;
+            --gold-deep:#8b6914;
+            --rose-gold:#e8b4a0;
+            --champagne:#f7e7ce;
+            --platinum:rgba(220,225,235,0.9);
+            --emerald:#1a4a3a;
+            --emerald-light:#2d8a6a;
+            --deep-purple:#0d0a1a;
+            --royal-purple:#1a1035;
+            --midnight:#030508;
+            --navy-deep:#050a18;
+            --cosmic:#0a0520;
+            --ruby:rgba(180,40,60,0.3);
+            --sapphire:rgba(30,60,150,0.15)
+        }
+
+        html,body{
+            overflow:hidden;
+            background:var(--midnight);
+            font-family:'Playfair Display',serif;
+            width:100vw;height:100vh;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            user-select:none
+        }
+
+        /* ===== PRELOADER ===== */
+        .preloader{
+            position:fixed;inset:0;
+            background:radial-gradient(ellipse at center,#0a0520,var(--midnight));
+            z-index:99999;
+            display:flex;flex-direction:column;
+            align-items:center;justify-content:center;
+            transition:all 1.5s cubic-bezier(0.4,0,0.2,1)
+        }
+        .preloader.hidden{opacity:0;visibility:hidden;transform:scale(1.1)}
+
+        .preloader-ring{
+            width:100px;height:100px;position:relative
+        }
+        .preloader-ring .ring{
+            position:absolute;inset:0;
+            border-radius:50%;
+            border:2px solid transparent
+        }
+        .preloader-ring .ring:nth-child(1){
+            border-top-color:var(--gold);
+            animation:spin 1.2s linear infinite
+        }
+        .preloader-ring .ring:nth-child(2){
+            inset:8px;
+            border-right-color:var(--gold-light);
+            animation:spin 1.5s linear infinite reverse
+        }
+        .preloader-ring .ring:nth-child(3){
+            inset:16px;
+            border-bottom-color:var(--rose-gold);
+            animation:spin 1.8s linear infinite
+        }
+        .preloader-moon-inner{
+            position:absolute;
+            top:50%;left:50%;transform:translate(-50%,-50%);
+            width:35px;height:35px;border-radius:50%;
+            background:linear-gradient(135deg,var(--gold-light),var(--gold));
+            box-shadow:0 0 30px rgba(212,168,83,0.6)
+        }
+        .preloader-moon-inner::after{
+            content:'';position:absolute;
+            top:-4px;right:5px;
+            width:28px;height:28px;border-radius:50%;
+            background:radial-gradient(circle,#0a0520,var(--midnight))
+        }
+        @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+        .preloader-text{
+            margin-top:35px;
+            font-family:'Great Vibes',cursive;
+            font-size:1.6rem;color:var(--gold);
+            opacity:0;animation:preText 2s ease 0.5s forwards
+        }
+        .preloader-progress{
+            width:200px;height:2px;
+            background:rgba(212,168,83,0.15);
+            border-radius:1px;margin-top:20px;overflow:hidden
+        }
+        .preloader-progress-bar{
+            height:100%;width:0;
+            background:linear-gradient(90deg,var(--gold-dark),var(--gold-light),var(--gold));
+            border-radius:1px;
+            animation:progressFill 2s ease forwards
+        }
+        @keyframes preText{to{opacity:1}}
+        @keyframes progressFill{to{width:100%}}
+
+        /* ===== CURTAINS ===== */
+        .curtain-overlay{
+            position:fixed;inset:0;z-index:1000;
+            display:flex;align-items:center;justify-content:center;
+            transition:opacity 1s ease 2.5s
+        }
+        .curtain-overlay.hidden{opacity:0;pointer-events:none}
+
+        /* Pelmet */
+        .pelmet{
+            position:absolute;top:0;left:0;width:100%;
+            height:55px;z-index:1005;
+            background:linear-gradient(180deg,
+                #c9a84c,#f0d48a 10%,#d4a853 25%,
+                #b8860b 45%,#8b6914 70%,#6b4f10 90%,#4a3508
+            );
+            box-shadow:0 10px 40px rgba(0,0,0,0.6),0 5px 20px rgba(212,168,83,0.3)
+        }
+        .pelmet::after{
+            content:'';position:absolute;bottom:-18px;left:0;width:100%;height:18px;
+            background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 18'%3E%3Cpath d='M0 0 Q10 18 20 0 Q30 18 40 0' fill='%238b6914'/%3E%3C/svg%3E") repeat-x;
+            background-size:40px 18px;opacity:0.7
+        }
+        .pelmet-jewels{
+            position:absolute;top:50%;left:50%;
+            transform:translate(-50%,-50%);
+            display:flex;gap:25px;align-items:center
+        }
+        .pelmet-jewel{
+            width:10px;height:10px;border-radius:50%;
+            box-shadow:0 0 15px currentColor
+        }
+        .jewel-ruby{background:radial-gradient(circle,#ff6b8a,#c0392b);color:#ff6b8a}
+        .jewel-emerald{background:radial-gradient(circle,#5dff9e,#1a8a4a);color:#5dff9e}
+        .jewel-sapphire{background:radial-gradient(circle,#6bc5ff,#2060aa);color:#6bc5ff}
+        .jewel-gold{
+            width:20px;height:20px;
+            background:radial-gradient(circle,#fff5cc,#f0d48a,#d4a853);
+            box-shadow:0 0 20px rgba(240,212,138,0.8);
+            position:relative
+        }
+        .jewel-gold::before{
+            content:'✦';position:absolute;
+            top:50%;left:50%;transform:translate(-50%,-50%);
+            font-size:10px;color:var(--gold-dark)
+        }
+
+        .curtain-left,.curtain-right{
+            position:absolute;top:0;width:52%;height:100%;
+            transition:transform 2.5s cubic-bezier(0.77,0,0.175,1);
+            overflow:hidden
+        }
+        .curtain-left{left:0}
+        .curtain-right{right:0}
+        .curtain-overlay.open .curtain-left{transform:translateX(-105%)}
+        .curtain-overlay.open .curtain-right{transform:translateX(105%)}
+
+        .curtain-fabric{
+            width:100%;height:100%;position:relative;
+            overflow:hidden
+        }
+        .curtain-left .curtain-fabric{
+            background:linear-gradient(90deg,
+                #12051f 0%,#200a35 8%,#15071e 16%,
+                #220b38 24%,#18081f 32%,#250c3c 40%,
+                #15071e 48%,#200a35 56%,#12051f 64%,
+                #220b38 72%,#18081f 80%,#250c3c 88%,#12051f 100%
+            )
+        }
+        .curtain-right .curtain-fabric{
+            background:linear-gradient(90deg,
+                #250c3c 0%,#12051f 8%,#200a35 16%,
+                #15071e 24%,#220b38 32%,#12051f 40%,
+                #200a35 48%,#15071e 56%,#250c3c 64%,
+                #12051f 72%,#200a35 80%,#18081f 88%,#250c3c 100%
+            )
+        }
+
+        /* Velvet sheen */
+        .curtain-fabric::before{
+            content:'';position:absolute;inset:0;
+            background:linear-gradient(160deg,
+                rgba(212,168,83,0.06) 0%,transparent 15%,
+                transparent 40%,rgba(100,50,150,0.04) 55%,
+                transparent 70%,rgba(212,168,83,0.03) 100%
+            );z-index:1
+        }
+        /* Embroidered pattern overlay */
+        .curtain-pattern{
+            position:absolute;inset:0;z-index:2;opacity:0.04;
+            background-image:
+                radial-gradient(circle at 25% 25%,var(--gold) 1px,transparent 1px),
+                radial-gradient(circle at 75% 75%,var(--gold) 1px,transparent 1px);
+            background-size:60px 60px
+        }
+
+        .curtain-shadow{
+            position:absolute;top:0;height:100%;z-index:3
+        }
+        .curtain-left .curtain-shadow{
+            right:-2px;width:70px;
+            background:linear-gradient(90deg,transparent 0%,rgba(0,0,0,0.5) 80%,rgba(0,0,0,0.7))
+        }
+        .curtain-right .curtain-shadow{
+            left:-2px;width:70px;
+            background:linear-gradient(270deg,transparent 0%,rgba(0,0,0,0.5) 80%,rgba(0,0,0,0.7))
+        }
+
+        /* Gold rope */
+        .curtain-rope{
+            position:absolute;top:55px;z-index:4;
+            width:8px;height:calc(100% - 55px);
+            background:repeating-linear-gradient(180deg,
+                var(--gold-light) 0px,var(--gold-dark) 8px,
+                var(--gold) 16px,var(--gold-light) 24px
+            );
+            border-radius:4px;
+            box-shadow:0 0 15px rgba(212,168,83,0.4),
+                       -3px 0 10px rgba(0,0,0,0.3),
+                       3px 0 10px rgba(0,0,0,0.3)
+        }
+        .curtain-left .curtain-rope{right:20px}
+        .curtain-right .curtain-rope{left:20px}
+
+        /* Tassel */
+        .tassel-assembly{
+            position:absolute;bottom:28%;z-index:5
+        }
+        .curtain-left .tassel-assembly{right:8px}
+        .curtain-right .tassel-assembly{left:8px}
+
+        .tassel-top{
+            width:28px;height:28px;margin:0 auto;
+            background:radial-gradient(circle,var(--gold-bright),var(--gold),var(--gold-dark));
+            border-radius:50%;
+            box-shadow:0 0 20px rgba(255,215,0,0.6);
+            border:1px solid rgba(255,255,255,0.2)
+        }
+        .tassel-body{
+            width:32px;margin:0 auto;padding-top:3px;
+            display:flex;justify-content:center;gap:1px;flex-wrap:wrap
+        }
+        .tassel-strand{
+            width:2.5px;border-radius:0 0 2px 2px;
+            background:linear-gradient(180deg,var(--gold-bright),var(--gold),var(--gold-dark),var(--gold));
+            animation:strandSway 3s ease-in-out infinite
+        }
+        .tassel-strand:nth-child(odd){animation-delay:0.2s}
+        .tassel-strand:nth-child(1){height:55px}
+        .tassel-strand:nth-child(2){height:60px}
+        .tassel-strand:nth-child(3){height:58px}
+        .tassel-strand:nth-child(4){height:65px}
+        .tassel-strand:nth-child(5){height:62px}
+        .tassel-strand:nth-child(6){height:57px}
+        .tassel-strand:nth-child(7){height:63px}
+        .tassel-strand:nth-child(8){height:56px}
+
+        @keyframes strandSway{
+            0%,100%{transform:rotate(-3deg)}
+            50%{transform:rotate(3deg)}
+        }
+
+        /* ===== OPEN BUTTON ===== */
+        .btn-container{
+            position:relative;z-index:1010;
+            animation:btnFloat 4s ease-in-out infinite
+        }
+        .curtain-overlay.open .btn-container{
+            opacity:0;pointer-events:none;transition:opacity 0.3s
+        }
+        @keyframes btnFloat{
+            0%,100%{transform:translateY(0)}
+            50%{transform:translateY(-12px)}
+        }
+
+        .open-btn{
+            background:none;border:none;cursor:pointer;padding:0;outline:none;
+            position:relative
+        }
+
+        .btn-orbit-outer{
+            width:260px;height:260px;border-radius:50%;
+            position:relative;
+            display:flex;align-items:center;justify-content:center
+        }
+        .btn-ring{
+            position:absolute;inset:0;border-radius:50%;
+            border:1px solid rgba(212,168,83,0.15);
+            animation:orbitSpin 20s linear infinite
+        }
+        .btn-ring:nth-child(2){
+            inset:10px;
+            border:1px dashed rgba(212,168,83,0.1);
+            animation:orbitSpin 25s linear infinite reverse
+        }
+        .btn-ring:nth-child(3){
+            inset:20px;
+            border:1px dotted rgba(212,168,83,0.08);
+            animation:orbitSpin 15s linear infinite
+        }
+        @keyframes orbitSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+        .orbit-gem{
+            position:absolute;width:8px;height:8px;
+            border-radius:50%;
+            box-shadow:0 0 12px currentColor
+        }
+        .orbit-gem:nth-child(4){top:-4px;left:50%;background:var(--gold);color:var(--gold)}
+        .orbit-gem:nth-child(5){bottom:-4px;left:50%;background:#ff6b8a;color:#ff6b8a}
+        .orbit-gem:nth-child(6){left:-4px;top:50%;background:#5dff9e;color:#5dff9e}
+        .orbit-gem:nth-child(7){right:-4px;top:50%;background:#6bc5ff;color:#6bc5ff}
+
+        .btn-core{
+            width:180px;height:180px;border-radius:50%;
+            background:linear-gradient(135deg,
+                rgba(20,10,40,0.9),
+                rgba(15,25,50,0.95),
+                rgba(20,10,40,0.9)
+            );
+            border:2px solid var(--gold);
+            display:flex;flex-direction:column;
+            align-items:center;justify-content:center;
+            backdrop-filter:blur(15px);
+            box-shadow:
+                0 0 50px rgba(212,168,83,0.25),
+                0 0 100px rgba(212,168,83,0.1),
+                inset 0 0 50px rgba(212,168,83,0.08);
+            transition:all 0.5s ease;
+            position:relative;overflow:hidden
+        }
+        .btn-core::before{
+            content:'';position:absolute;inset:-50%;
+            background:conic-gradient(
+                transparent,rgba(212,168,83,0.1) 30deg,
+                transparent 60deg,rgba(212,168,83,0.05) 120deg,
+                transparent 180deg,rgba(212,168,83,0.08) 240deg,
+                transparent 300deg,rgba(212,168,83,0.1) 360deg
+            );
+            animation:coreSpin 5s linear infinite
+        }
+        @keyframes coreSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+        .open-btn:hover .btn-core{
+            box-shadow:
+                0 0 70px rgba(212,168,83,0.4),
+                0 0 140px rgba(212,168,83,0.2),
+                inset 0 0 70px rgba(212,168,83,0.12);
+            border-color:var(--gold-light)
+        }
+
+        .btn-moon-icon{
+            font-size:3rem;position:relative;z-index:2;
+            filter:drop-shadow(0 0 15px rgba(212,168,83,0.8));
+            animation:moonPulse 2.5s ease-in-out infinite alternate
+        }
+        @keyframes moonPulse{
+            0%{filter:drop-shadow(0 0 15px rgba(212,168,83,0.8));transform:scale(1)}
+            100%{filter:drop-shadow(0 0 30px rgba(212,168,83,1)) drop-shadow(0 0 50px rgba(212,168,83,0.4));transform:scale(1.1)}
+        }
+
+        .btn-label{
+            font-family:'Cinzel Decorative',serif;
+            font-size:0.7rem;font-weight:700;
+            color:var(--gold-light);
+            letter-spacing:3px;text-transform:uppercase;
+            position:relative;z-index:2;margin-top:5px;
+            text-shadow:0 0 10px rgba(212,168,83,0.5)
+        }
+        .btn-sublabel{
+            font-family:'Great Vibes',cursive;
+            font-size:1rem;color:var(--gold);
+            position:relative;z-index:2;opacity:0.7;margin-top:2px
+        }
+
+        /* ===== MAIN SCENE ===== */
+        .main-scene{
+            position:fixed;inset:0;
+            overflow-y:auto;overflow-x:hidden;
+            opacity:0;transition:opacity 1.8s ease 0.6s
+        }
+        .main-scene.visible{opacity:1}
+
+        /* Dynamic gradient background */
+        .scene-bg{
+            position:fixed;inset:0;z-index:0;
+            background:
+                radial-gradient(ellipse at 20% 20%,rgba(25,10,60,0.6) 0%,transparent 50%),
+                radial-gradient(ellipse at 80% 15%,rgba(10,30,70,0.4) 0%,transparent 45%),
+                radial-gradient(ellipse at 50% 80%,rgba(20,10,45,0.5) 0%,transparent 50%),
+                radial-gradient(ellipse at 10% 70%,rgba(5,20,50,0.3) 0%,transparent 40%),
+                radial-gradient(ellipse at 90% 60%,rgba(30,15,50,0.3) 0%,transparent 40%),
+                linear-gradient(180deg,
+                    #020308 0%,#050a18 8%,#080f28 16%,
+                    #0a1535 28%,#0d1a42 40%,#0f1e4a 50%,
+                    #0d1a42 60%,#0a1535 72%,#080f28 84%,
+                    #050a18 92%,#020308 100%
+                );
+            animation:bgShift 30s ease-in-out infinite alternate
+        }
+        @keyframes bgShift{
+            0%{filter:hue-rotate(0deg) brightness(1)}
+            50%{filter:hue-rotate(10deg) brightness(1.05)}
+            100%{filter:hue-rotate(-5deg) brightness(0.98)}
+        }
+
+        /* Nebula overlays */
+        .nebula{
+            position:fixed;border-radius:50%;
+            pointer-events:none;z-index:1;
+            mix-blend-mode:screen;opacity:0.15
+        }
+        .nebula-1{
+            top:-20%;left:-10%;width:800px;height:800px;
+            background:radial-gradient(circle,rgba(100,50,180,0.3),transparent 60%);
+            animation:nebulaDrift 40s ease-in-out infinite
+        }
+        .nebula-2{
+            top:30%;right:-15%;width:700px;height:700px;
+            background:radial-gradient(circle,rgba(50,80,180,0.25),transparent 55%);
+            animation:nebulaDrift 50s ease-in-out infinite 10s
+        }
+        .nebula-3{
+            bottom:-10%;left:20%;width:600px;height:600px;
+            background:radial-gradient(circle,rgba(150,60,120,0.2),transparent 50%);
+            animation:nebulaDrift 35s ease-in-out infinite 5s
+        }
+        @keyframes nebulaDrift{
+            0%,100%{transform:translate(0,0) scale(1)}
+            33%{transform:translate(40px,-30px) scale(1.1)}
+            66%{transform:translate(-30px,20px) scale(0.95)}
+        }
+
+        .scene-content{
+            position:relative;min-height:100vh;width:100%;
+            display:flex;flex-direction:column;
+            align-items:center;justify-content:center;
+            padding:80px 20px 220px;z-index:10
+        }
+
+        /* ===== STARS & CONSTELLATIONS ===== */
+        .stars-layer{position:fixed;inset:0;z-index:2;pointer-events:none}
+
+        .star{
+            position:absolute;background:white;border-radius:50%;
+            animation:twinkle var(--d) ease-in-out infinite var(--del)
+        }
+        .star-glow{
+            box-shadow:0 0 6px rgba(255,255,255,0.5),0 0 12px rgba(212,168,83,0.3)
+        }
+        .star-cross{
+            background:transparent!important;
+            width:2px!important;height:2px!important
+        }
+        .star-cross::before,.star-cross::after{
+            content:'';position:absolute;background:white;border-radius:1px
+        }
+        .star-cross::before{width:1px;height:14px;top:-6px;left:0}
+        .star-cross::after{width:14px;height:1px;left:-6px;top:0}
+
+        @keyframes twinkle{
+            0%,100%{opacity:var(--mo,0.2);transform:scale(0.7)}
+            50%{opacity:1;transform:scale(1.4)}
+        }
+
+        /* Constellation lines */
+        .constellation{
+            position:fixed;z-index:2;pointer-events:none;
+            opacity:0.06
+        }
+        .constellation line{stroke:var(--gold);stroke-width:0.5}
+        .constellation circle{fill:var(--gold-light)}
+
+        /* ===== SHOOTING STARS ===== */
+        .shooting-star{
+            position:fixed;height:2px;z-index:3;
+            pointer-events:none;opacity:0;border-radius:2px;
+            background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),var(--gold-light),white)
+        }
+
+        /* ===== MOON ===== */
+        .moon-wrapper{
+            position:fixed;top:3%;right:6%;z-index:5;pointer-events:none
+        }
+        .moon-system{
+            width:160px;height:160px;position:relative;
+            animation:moonOrbit 10s ease-in-out infinite
+        }
+        @keyframes moonOrbit{
+            0%,100%{transform:translateY(0) rotate(-3deg)}
+            25%{transform:translateY(-15px) rotate(0deg)}
+            50%{transform:translateY(-8px) rotate(3deg)}
+            75%{transform:translateY(-18px) rotate(-1deg)}
+        }
+
+        .moon-aura-outer{
+            position:absolute;
+            top:-80px;left:-80px;width:320px;height:320px;
+            border-radius:50%;
+            background:radial-gradient(circle,
+                rgba(212,168,83,0.08) 0%,
+                rgba(212,168,83,0.04) 25%,
+                rgba(212,168,83,0.015) 45%,
+                transparent 65%
+            );
+            animation:auraBreath 5s ease-in-out infinite alternate
+        }
+        .moon-aura-inner{
+            position:absolute;
+            top:-40px;left:-40px;width:240px;height:240px;
+            border-radius:50%;
+            background:radial-gradient(circle,
+                rgba(240,212,138,0.12) 0%,
+                rgba(212,168,83,0.06) 30%,
+                transparent 60%
+            );
+            animation:auraBreath 3.5s ease-in-out infinite alternate-reverse
+        }
+        @keyframes auraBreath{
+            0%{transform:scale(1);opacity:0.6}
+            100%{transform:scale(1.25);opacity:1}
+        }
+
+        .moon-body{
+            width:160px;height:160px;border-radius:50%;
+            position:relative;
+            background:linear-gradient(135deg,
+                #fff8e1 0%,#f0d48a 15%,#d4a853 35%,
+                #c49a40 55%,#b8860b 75%,#8b6914 100%
+            );
+            box-shadow:
+                0 0 25px rgba(212,168,83,0.7),
+                0 0 50px rgba(212,168,83,0.5),
+                0 0 100px rgba(212,168,83,0.35),
+                0 0 150px rgba(212,168,83,0.2),
+                0 0 200px rgba(212,168,83,0.1),
+                inset -10px 5px 20px rgba(139,105,20,0.6);
+            animation:moonGlow 4s ease-in-out infinite alternate
+        }
+        .moon-body::before{
+            content:'';position:absolute;inset:0;border-radius:50%;
+            background:
+                radial-gradient(circle at 28% 35%,rgba(255,255,255,0.2) 0%,transparent 35%),
+                radial-gradient(circle at 55% 65%,rgba(255,255,255,0.12) 0%,transparent 25%),
+                radial-gradient(circle at 70% 30%,rgba(255,255,255,0.08) 0%,transparent 20%);
+            z-index:1
+        }
+        .moon-body::after{
+            content:'';position:absolute;
+            top:-12px;right:14px;
+            width:130px;height:130px;border-radius:50%;
+            background:linear-gradient(180deg,#050a18,#080f28);
+            box-shadow:inset 3px -3px 10px rgba(212,168,83,0.06);
+            z-index:2
+        }
+        @keyframes moonGlow{
+            0%{box-shadow:0 0 25px rgba(212,168,83,0.7),0 0 50px rgba(212,168,83,0.5),0 0 100px rgba(212,168,83,0.35),0 0 150px rgba(212,168,83,0.2)}
+            100%{box-shadow:0 0 35px rgba(212,168,83,0.9),0 0 70px rgba(212,168,83,0.6),0 0 130px rgba(212,168,83,0.4),0 0 200px rgba(212,168,83,0.25),0 0 280px rgba(212,168,83,0.1)}
+        }
+
+        .moon-star-symbol{
+            position:absolute;top:35px;right:25px;z-index:3;
+            font-size:1.8rem;color:var(--gold-light);
+            filter:drop-shadow(0 0 12px var(--gold));
+            animation:starPulse 4s linear infinite
+        }
+        @keyframes starPulse{
+            0%{transform:rotate(0) scale(1)}
+            50%{transform:rotate(180deg) scale(1.3)}
+            100%{transform:rotate(360deg) scale(1)}
+        }
+
+        .moon-decoration{
+            position:absolute;color:var(--gold);z-index:3;
+            animation:twinkle 3s ease-in-out infinite
+        }
+        .md-1{top:-25px;left:25px;font-size:0.9rem;--del:0.5s;--d:3s}
+        .md-2{top:15px;left:-18px;font-size:0.7rem;--del:1.2s;--d:2.5s}
+        .md-3{bottom:15px;right:-12px;font-size:0.6rem;--del:0.8s;--d:3.5s}
+        .md-4{bottom:-20px;left:45px;font-size:0.8rem;--del:1.5s;--d:2.8s}
+        .md-5{top:50%;left:-30px;font-size:0.5rem;--del:2s;--d:4s}
+
+        /* ===== LANTERNS ===== */
+        .lanterns-layer{
+            position:fixed;inset:0;z-index:4;pointer-events:none;
+            height:50%
+        }
+        .lantern{
+            position:absolute;top:0;transform-origin:top center
+        }
+        .l1{left:2%;animation:sw1 4.5s ease-in-out infinite}
+        .l2{left:12%;animation:sw2 5.2s ease-in-out infinite 0.5s}
+        .l3{right:2%;animation:sw1 4.8s ease-in-out infinite 1s}
+        .l4{right:11%;animation:sw2 5.5s ease-in-out infinite 0.3s}
+        .l5{left:28%;animation:sw1 4.2s ease-in-out infinite 1.5s}
+        .l6{right:27%;animation:sw2 4.8s ease-in-out infinite 0.8s}
+        .l7{left:45%;animation:sw1 5s ease-in-out infinite 2s}
+        .l8{right:42%;animation:sw2 4.6s ease-in-out infinite 1.2s}
+        .l9{left:60%;animation:sw1 5.3s ease-in-out infinite 0.7s}
+        .l10{right:58%;animation:sw2 4.4s ease-in-out infinite 1.8s}
+
+        @keyframes sw1{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+        @keyframes sw2{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+
+        .lan-string{
+            width:1px;margin:0 auto;
+            background:linear-gradient(180deg,rgba(212,168,83,0.1),var(--gold-dark))
+        }
+        .lan-body{position:relative;margin:0 auto}
+
+        .lan-body svg{
+            width:100%;height:100%;
+            filter:drop-shadow(0 0 15px rgba(212,168,83,0.4))
+        }
+        .lan-glow{
+            position:absolute;top:50%;left:50%;
+            transform:translate(-50%,-50%);
+            border-radius:50%;
+            background:radial-gradient(ellipse,
+                rgba(255,220,100,0.9),rgba(255,180,50,0.5),
+                rgba(212,168,83,0.2),transparent
+            );
+            animation:flicker var(--fs,2s) ease-in-out infinite alternate
+        }
+        @keyframes flicker{
+            0%{opacity:0.5;transform:translate(-50%,-50%) scale(0.85)}
+            30%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}
+            60%{opacity:0.75;transform:translate(-50%,-50%) scale(0.95)}
+            100%{opacity:0.9;transform:translate(-50%,-50%) scale(1.05)}
+        }
+        .lan-cone{
+            position:absolute;bottom:-50px;left:50%;
+            transform:translateX(-50%);
+            width:0;height:0;
+            border-left:25px solid transparent;
+            border-right:25px solid transparent;
+            border-top:50px solid rgba(255,200,80,0.03);
+            filter:blur(10px)
+        }
+
+        /* ===== PARTICLES ===== */
+        .particles-layer{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+
+        .ptcl{
+            position:absolute;border-radius:50%;
+            opacity:0;animation:ptclFloat var(--fd) linear infinite var(--fdel)
+        }
+        .ptcl-gold{
+            background:radial-gradient(circle,var(--gold-light),var(--gold),transparent);
+            box-shadow:0 0 8px rgba(212,168,83,0.6)
+        }
+        .ptcl-white{
+            background:radial-gradient(circle,#fff,rgba(255,255,255,0.5),transparent);
+            box-shadow:0 0 6px rgba(255,255,255,0.4)
+        }
+        .ptcl-rose{
+            background:radial-gradient(circle,var(--rose-gold),rgba(232,180,160,0.5),transparent);
+            box-shadow:0 0 6px rgba(232,180,160,0.4)
+        }
+        .ptcl-emerald{
+            background:radial-gradient(circle,var(--emerald-light),rgba(45,138,106,0.4),transparent);
+            box-shadow:0 0 6px rgba(45,138,106,0.3)
+        }
+
+        @keyframes ptclFloat{
+            0%{transform:translateY(100vh) translateX(0) rotate(0deg) scale(0.5);opacity:0}
+            5%{opacity:var(--mo,0.7);transform:translateY(95vh) translateX(var(--dm)) rotate(20deg) scale(1)}
+            50%{opacity:var(--mo,0.7);transform:translateY(50vh) translateX(var(--d1)) rotate(180deg) scale(1.1)}
+            95%{opacity:0.2}
+            100%{transform:translateY(-10vh) translateX(var(--d2)) rotate(360deg) scale(0.5);opacity:0}
+        }
+
+        /* Gold dust shimmer layer */
+        .dust-layer{
+            position:fixed;inset:0;z-index:3;
+            pointer-events:none;
+            background-image:
+                radial-gradient(1px 1px at 10% 20%,rgba(212,168,83,0.4) 50%,transparent),
+                radial-gradient(1px 1px at 30% 60%,rgba(212,168,83,0.3) 50%,transparent),
+                radial-gradient(1px 1px at 55% 15%,rgba(255,255,255,0.3) 50%,transparent),
+                radial-gradient(1px 1px at 75% 45%,rgba(212,168,83,0.35) 50%,transparent),
+                radial-gradient(1px 1px at 90% 80%,rgba(240,212,138,0.3) 50%,transparent),
+                radial-gradient(1px 1px at 45% 85%,rgba(212,168,83,0.25) 50%,transparent);
+            background-size:400px 400px;
+            animation:dustDrift 60s linear infinite
+        }
+        @keyframes dustDrift{
+            from{background-position:0 0}
+            to{background-position:400px -400px}
+        }
+
+        /* ===== FLOATING ARABIC ===== */
+        .float-arabic{
+            position:fixed;
+            font-family:'Amiri',serif;
+            color:rgba(212,168,83,0.03);
+            pointer-events:none;z-index:1;
+            animation:floatAr var(--ad,20s) ease-in-out infinite
+        }
+        .fa-1{top:10%;left:3%;font-size:7rem;--ad:22s}
+        .fa-2{top:50%;right:2%;font-size:5rem;--ad:28s}
+        .fa-3{bottom:20%;left:5%;font-size:4.5rem;--ad:18s}
+        .fa-4{top:25%;right:15%;font-size:3.5rem;--ad:25s}
+        @keyframes floatAr{
+            0%,100%{transform:translateY(0) rotate(0deg);opacity:0.03}
+            50%{transform:translateY(-40px) rotate(5deg);opacity:0.06}
+        }
+
+        /* ===== FIREWORKS ===== */
+        .fw-layer{position:fixed;top:0;left:0;width:100%;height:55%;z-index:6;pointer-events:none}
+
+        /* ===== MOSQUE ===== */
+        .mosque-wrap{
+            position:fixed;bottom:0;left:0;width:100%;z-index:2;pointer-events:none
+        }
+        .mosque-atmosphere{
+            position:absolute;bottom:0;left:0;width:100%;height:180px;
+            background:linear-gradient(0deg,
+                rgba(212,168,83,0.05) 0%,
+                rgba(212,168,83,0.02) 30%,
+                transparent 100%
+            )
+        }
+        .mosque-fog{
+            position:absolute;bottom:0;left:0;width:200%;height:60px;
+            background:linear-gradient(90deg,
+                transparent,rgba(15,30,70,0.3),rgba(20,10,45,0.2),
+                rgba(15,30,70,0.3),transparent
+            );
+            animation:fogDrift 30s linear infinite;
+            opacity:0.4
+        }
+        @keyframes fogDrift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+        .mosque-svg{
+            width:100%;height:auto;display:block;
+            filter:drop-shadow(0 -5px 20px rgba(3,5,8,0.9))
+        }
+
+        /* ===== BURST ===== */
+        .burst-layer{
+            position:fixed;inset:0;z-index:999;
+            pointer-events:none;opacity:0;
+            transition:opacity 0.3s
+        }
+        .burst-layer.active{opacity:1}
+        .burst-p{
+            position:absolute;border-radius:50%;
+            animation:burstFly var(--bd,2s) ease-out forwards
+        }
+        @keyframes burstFly{
+            0%{transform:translate(0,0) scale(1);opacity:1}
+            50%{opacity:0.9}
+            100%{transform:translate(var(--bx),var(--by)) scale(0);opacity:0}
+        }
+
+        /* ===== GREETING CARD ===== */
+        .card-wrapper{
+            position:relative;z-index:20;perspective:1200px
+        }
+
+        .greeting-card{
+            position:relative;max-width:800px;width:94%;
+            padding:60px 50px;text-align:center;
+            border-radius:28px;
+            /* Multi-layer glass effect */
+            background:
+                linear-gradient(135deg,rgba(20,12,45,0.4),rgba(8,15,35,0.6),rgba(20,12,45,0.4)),
+                linear-gradient(45deg,rgba(212,168,83,0.02),transparent,rgba(212,168,83,0.02));
+            border:1px solid rgba(212,168,83,0.2);
+            backdrop-filter:blur(30px) saturate(1.3);
+            -webkit-backdrop-filter:blur(30px) saturate(1.3);
+            box-shadow:
+                0 0 60px rgba(212,168,83,0.06),
+                0 40px 100px rgba(0,0,0,0.5),
+                0 0 1px rgba(212,168,83,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.08),
+                inset 0 -1px 0 rgba(212,168,83,0.06);
+            opacity:0;
+            transform:translateY(60px) scale(0.9) rotateX(5deg);
+            transition:all 1.8s cubic-bezier(0.16,1,0.3,1);
+            transform-style:preserve-3d
+        }
+        .greeting-card.visible{
+            opacity:1;transform:translateY(0) scale(1) rotateX(0deg)
+        }
+
+        /* Card shimmer sweep */
+        .greeting-card::before{
+            content:'';position:absolute;inset:0;border-radius:28px;
+            background:linear-gradient(105deg,
+                transparent 35%,
+                rgba(212,168,83,0.04) 45%,
+                rgba(255,255,255,0.06) 50%,
+                rgba(212,168,83,0.04) 55%,
+                transparent 65%
+            );
+            background-size:250% 100%;
+            animation:cardSweep 8s ease-in-out infinite;
+            z-index:1;pointer-events:none
+        }
+        @keyframes cardSweep{
+            0%{background-position:250% 0}
+            50%{background-position:-50% 0}
+            100%{background-position:250% 0}
+        }
+
+        /* Animated border gradient */
+        .greeting-card::after{
+            content:'';position:absolute;
+            inset:-2px;border-radius:30px;z-index:-1;
+            background:conic-gradient(from var(--border-angle,0deg),
+                var(--gold) 0%,transparent 10%,
+                transparent 40%,var(--gold-light) 50%,
+                transparent 60%,transparent 90%,var(--gold) 100%
+            );
+            animation:borderRotate 6s linear infinite;
+            mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+            mask-composite:exclude;
+            -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+            -webkit-mask-composite:xor;
+            padding:2px;opacity:0.4
+        }
+        @keyframes borderRotate{
+            to{--border-angle:360deg}
+        }
+        @property --border-angle{
+            syntax:'<angle>';initial-value:0deg;inherits:false
+        }
+
+        /* Inner glow pattern */
+        .card-inner-pattern{
+            position:absolute;inset:0;border-radius:28px;overflow:hidden;
+            pointer-events:none;z-index:0;opacity:0.02
+        }
+        .card-inner-pattern::before{
+            content:'';position:absolute;inset:-50%;
+            background:
+                repeating-conic-gradient(from 0deg,transparent 0deg 10deg,var(--gold) 10deg 11deg);
+            animation:patternRotate 120s linear infinite
+        }
+        @keyframes patternRotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+        /* Ornate corners SVG */
+        .corner{position:absolute;width:55px;height:55px;opacity:0.4;z-index:2}
+        .c-tl{top:12px;left:12px}
+        .c-tr{top:12px;right:12px;transform:scaleX(-1)}
+        .c-bl{bottom:12px;left:12px;transform:scaleY(-1)}
+        .c-br{bottom:12px;right:12px;transform:scale(-1)}
+
+        .corner svg{width:100%;height:100%}
+
+        /* Card content z-index */
+        .card-content{position:relative;z-index:5}
+
+        /* Bismillah */
+        .bismillah{
+            font-family:'Amiri',serif;font-size:1.5rem;
+            color:var(--gold);opacity:0.7;
+            letter-spacing:4px;margin-bottom:5px;
+            text-shadow:0 0 20px rgba(212,168,83,0.25)
+        }
+
+        .star-row{
+            font-size:0.8rem;color:var(--gold);
+            opacity:0.4;letter-spacing:10px;margin-bottom:15px
+        }
+
+        /* Divider */
+        .divider{
+            display:flex;align-items:center;justify-content:center;
+            gap:8px;margin:28px 0;opacity:0.55
+        }
+        .d-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+        .d-line-l{width:100px}
+        .d-line-r{width:100px}
+        .d-orn{display:flex;align-items:center;gap:5px}
+        .d-dot{
+            width:5px;height:5px;background:var(--gold);
+            border-radius:50%;box-shadow:0 0 6px rgba(212,168,83,0.5)
+        }
+        .d-diamond{
+            width:10px;height:10px;
+            background:linear-gradient(135deg,var(--gold-light),var(--gold-dark));
+            transform:rotate(45deg);
+            box-shadow:0 0 10px rgba(212,168,83,0.5)
+        }
+        .d-star{color:var(--gold);font-size:0.6rem}
+
+        /* Main Heading */
+        .heading-wrapper{position:relative;margin:10px 0}
+
+        .eid-heading{
+            font-family:'Cinzel Decorative',serif;
+            font-size:4.2rem;font-weight:900;
+            line-height:1.15;position:relative;display:inline-block
+        }
+        .eid-heading .shimmer-text{
+            background:linear-gradient(135deg,
+                var(--gold-deep) 0%,var(--gold-dark) 10%,
+                var(--gold) 20%,var(--gold-light) 30%,
+                #fff8e1 40%,var(--champagne) 50%,
+                #fff8e1 55%,var(--gold-light) 65%,
+                var(--gold) 75%,var(--gold-dark) 85%,
+                var(--gold-deep) 100%
+            );
+            background-size:400% auto;
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
+            animation:ultraShimmer 6s linear infinite;
+            filter:drop-shadow(0 2px 8px rgba(212,168,83,0.35))
+        }
+        @keyframes ultraShimmer{
+            0%{background-position:0% center}
+            100%{background-position:400% center}
+        }
+
+        .eid-heading::before{
+            content:'Eid Mubarak';position:absolute;inset:0;
+            font-family:'Cinzel Decorative',serif;
+            font-size:4.2rem;font-weight:900;
+            color:var(--gold);filter:blur(35px);opacity:0.25;z-index:-1;
+            animation:glowPulse 3s ease-in-out infinite alternate
+        }
+        @keyframes glowPulse{
+            0%{opacity:0.15;filter:blur(30px)}
+            100%{opacity:0.35;filter:blur(40px)}
+        }
+
+        .eid-subtitle{
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.8rem;font-weight:300;font-style:italic;
+            color:var(--gold);letter-spacing:12px;
+            text-transform:uppercase;opacity:0.8;margin:8px 0 3px;
+            text-shadow:0 0 25px rgba(212,168,83,0.2)
+        }
+
+        .eid-arabic{
+            font-family:'Amiri',serif;font-size:2.5rem;
+            color:var(--gold-light);opacity:0.6;
+            margin:8px 0;direction:rtl;
+            text-shadow:0 0 20px rgba(212,168,83,0.2)
+        }
+
+        .eid-year{
+            font-family:'Cormorant Garamond',serif;
+            font-size:0.95rem;color:rgba(212,168,83,0.45);
+            letter-spacing:8px;text-transform:uppercase
+        }
+
+        /* Dua Section */
+        .dua-card{
+            margin:35px 0;padding:35px 30px;
+            position:relative;
+            background:linear-gradient(135deg,
+                rgba(212,168,83,0.03),transparent,rgba(212,168,83,0.03)
+            );
+            border-radius:18px;
+            border:1px solid rgba(212,168,83,0.06);
+            overflow:hidden
+        }
+        .dua-card::before{
+            content:'';position:absolute;inset:0;
+            background:
+                radial-gradient(circle at 0% 0%,rgba(212,168,83,0.04),transparent 40%),
+                radial-gradient(circle at 100% 100%,rgba(212,168,83,0.04),transparent 40%)
+        }
+
+        .dua-icon{
+            font-size:1.8rem;color:var(--gold);
+            opacity:0.4;margin-bottom:10px
+        }
+
+        .dua-label{
+            font-family:'Cormorant Garamond',serif;
+            font-size:0.8rem;color:var(--gold);
+            text-transform:uppercase;letter-spacing:5px;
+            opacity:0.5;margin-bottom:18px
+        }
+
+        .dua-text{
+            font-family:'Amiri',serif;font-size:1.7rem;
+            line-height:2.5;color:var(--gold-light);
+            direction:rtl;text-align:center;
+            text-shadow:0 0 30px rgba(212,168,83,0.2);
+            position:relative;z-index:1
+        }
+
+        .dua-translation{
+            font-family:'Cormorant Garamond',serif;
+            font-size:0.95rem;font-style:italic;
+            color:rgba(255,255,255,0.4);margin-top:18px;line-height:1.7;
+            position:relative;z-index:1
+        }
+
+        .dua-quote{
+            position:absolute;font-family:'Playfair Display',serif;
+            font-size:5rem;color:rgba(212,168,83,0.06);line-height:1
+        }
+        .dua-q-open{top:5px;left:15px}
+        .dua-q-close{bottom:-20px;right:15px}
+
+        /* Personal Message */
+        .message-section{margin-top:35px;padding:25px 15px;position:relative}
+
+        .msg-label{
+            font-family:'Cormorant Garamond',serif;
+            font-size:0.85rem;color:rgba(255,255,255,0.4);
+            text-transform:uppercase;letter-spacing:5px;
+            margin-bottom:12px;
+            display:flex;align-items:center;justify-content:center;gap:12px
+        }
+        .msg-label-line{
+            width:40px;height:1px;
+            background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent)
+        }
+
+        .msg-text{
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.4rem;font-weight:400;
+            color:var(--platinum);letter-spacing:2px;line-height:2;
+            animation:msgShine 5s ease-in-out infinite alternate
+        }
+        @keyframes msgShine{
+            0%{text-shadow:0 0 5px rgba(255,255,255,0.03)}
+            100%{text-shadow:0 0 30px rgba(255,255,255,0.15),0 0 60px rgba(212,168,83,0.08)}
+        }
+
+        .msg-name{
+            font-family:'Cinzel Decorative',serif;
+            font-size:2.8rem;font-weight:900;
+            display:inline-block;margin:12px 0;position:relative;
+            background:linear-gradient(135deg,
+                var(--gold-light),var(--gold),var(--champagne),var(--gold-light),var(--gold)
+            );
+            background-size:300% auto;
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
+            animation:ultraShimmer 5s linear infinite;
+            filter:drop-shadow(0 0 20px rgba(212,168,83,0.4))
+        }
+        .msg-name::after{
+            content:'';position:absolute;
+            bottom:-8px;left:10%;right:10%;height:2px;
+            background:linear-gradient(90deg,transparent,var(--gold),var(--gold-light),var(--gold),transparent);
+            border-radius:1px
+        }
+
+        .msg-heart{
+            display:inline-block;color:var(--rose-gold);
+            font-size:1.5rem;margin:0 8px;
+            animation:heartPump 1.4s ease-in-out infinite;
+            filter:drop-shadow(0 0 10px rgba(232,180,160,0.5))
+        }
+        @keyframes heartPump{
+            0%,100%{transform:scale(1)}
+            14%{transform:scale(1.3)}
+            28%{transform:scale(1)}
+            42%{transform:scale(1.2)}
+        }
+
+        .sparkle{
+            display:inline-block;
+            animation:sparkle 3s ease-in-out infinite
+        }
+        @keyframes sparkle{
+            0%,100%{transform:scale(1) rotate(0);opacity:0.7}
+            25%{transform:scale(1.5) rotate(20deg);opacity:1}
+            50%{transform:scale(0.8) rotate(-15deg);opacity:0.8}
+            75%{transform:scale(1.3) rotate(10deg);opacity:1}
+        }
+
+        /* Signature */
+        .signature{
+            margin-top:35px;padding-top:25px;
+            border-top:1px solid rgba(212,168,83,0.08)
+        }
+        .sig-text{
+            font-family:'Great Vibes',cursive;font-size:2rem;
+            color:var(--gold);opacity:0.5;
+            text-shadow:0 0 15px rgba(212,168,83,0.15)
+        }
+        .sig-verse{
+            font-family:'Cormorant Garamond',serif;
+            font-size:0.85rem;font-style:italic;
+            color:rgba(255,255,255,0.25);margin-top:8px;line-height:1.6
+        }
+        .sig-year{
+            font-family:'Cormorant Garamond',serif;
+            font-size:0.75rem;color:rgba(212,168,83,0.3);
+            letter-spacing:6px;margin-top:10px
+        }
+
+        /* ===== AUDIO ===== */
+        .audio-btn{
+            position:fixed;bottom:20px;right:20px;z-index:100;
+            width:48px;height:48px;border-radius:50%;
+            background:rgba(10,15,30,0.8);
+            border:1px solid rgba(212,168,83,0.25);
+            cursor:pointer;display:flex;align-items:center;justify-content:center;
+            backdrop-filter:blur(10px);
+            transition:all 0.3s;opacity:0;transform:translateY(20px)
+        }
+        .audio-btn.show{opacity:1;transform:translateY(0)}
+        .audio-btn:hover{
+            background:rgba(212,168,83,0.1);
+            box-shadow:0 0 25px rgba(212,168,83,0.2)
+        }
+        .a-bars{display:flex;align-items:flex-end;gap:2px;height:18px}
+        .a-bar{
+            width:3px;background:var(--gold);border-radius:1px;
+            transition:height 0.3s
+        }
+        .audio-btn.on .a-bar:nth-child(1){animation:abar 0.8s ease-in-out infinite;height:6px}
+        .audio-btn.on .a-bar:nth-child(2){animation:abar 0.6s ease-in-out infinite 0.1s;height:14px}
+        .audio-btn.on .a-bar:nth-child(3){animation:abar 0.7s ease-in-out infinite 0.2s;height:10px}
+        .audio-btn.on .a-bar:nth-child(4){animation:abar 0.9s ease-in-out infinite 0.15s;height:12px}
+        .audio-btn.on .a-bar:nth-child(5){animation:abar 0.75s ease-in-out infinite 0.25s;height:8px}
+        .audio-btn:not(.on) .a-bar{height:3px!important;animation:none!important}
+        @keyframes abar{0%,100%{height:3px}50%{height:18px}}
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:768px){
+            .eid-heading{font-size:2.8rem}
+            .eid-heading::before{font-size:2.8rem}
+            .eid-subtitle{font-size:1.2rem;letter-spacing:6px}
+            .eid-arabic{font-size:1.8rem}
+            .greeting-card{padding:40px 28px;width:96%}
+            .dua-text{font-size:1.35rem;line-height:2.2}
+            .msg-text{font-size:1.15rem}
+            .msg-name{font-size:2rem}
+            .moon-system{width:100px;height:100px}
+            .moon-body{width:100px;height:100px}
+            .moon-body::after{width:82px;height:82px;top:-8px;right:10px}
+            .moon-aura-outer{width:220px;height:220px;top:-60px;left:-60px}
+            .moon-aura-inner{width:170px;height:170px;top:-35px;left:-35px}
+            .moon-wrapper{top:2%;right:3%}
+            .btn-orbit-outer{width:200px;height:200px}
+            .btn-core{width:150px;height:150px}
+            .btn-moon-icon{font-size:2.2rem}
+            .btn-label{font-size:0.6rem}
+            .l7,.l8,.l9,.l10{display:none}
+            .fa-3,.fa-4{display:none}
+            .d-line-l,.d-line-r{width:60px}
+            .scene-content{padding:60px 15px 200px}
+            .sig-text{font-size:1.5rem}
+        }
+
+        @media(max-width:480px){
+            .eid-heading{font-size:2.1rem}
+            .eid-heading::before{font-size:2.1rem}
+            .eid-subtitle{font-size:0.95rem;letter-spacing:4px}
+            .eid-arabic{font-size:1.5rem}
+            .greeting-card{padding:30px 18px;border-radius:20px}
+            .dua-text{font-size:1.15rem;line-height:2}
+            .msg-name{font-size:1.6rem}
+            .l5,.l6,.l7,.l8,.l9,.l10{display:none}
+            .corner{width:40px;height:40px}
+            .moon-system{width:75px;height:75px}
+            .moon-body{width:75px;height:75px}
+            .moon-body::after{width:62px;height:62px}
+            .btn-orbit-outer{width:170px;height:170px}
+            .btn-core{width:130px;height:130px}
+            .d-line-l,.d-line-r{width:40px}
+            .nebula{opacity:0.08}
+        }
+
+        @media(min-width:1400px){
+            .greeting-card{max-width:900px;padding:70px 65px}
+            .eid-heading{font-size:5.5rem}
+            .eid-heading::before{font-size:5.5rem}
+            .eid-subtitle{font-size:2.2rem}
+            .dua-text{font-size:1.9rem}
+            .msg-name{font-size:3.2rem}
+        }
+
+        /* Scrollbar */
+        .main-scene::-webkit-scrollbar{width:4px}
+        .main-scene::-webkit-scrollbar-track{background:var(--midnight)}
+        .main-scene::-webkit-scrollbar-thumb{background:rgba(212,168,83,0.2);border-radius:2px}
+        ::selection{background:rgba(212,168,83,0.3);color:#fff}
+    </style>
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-ring">
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="preloader-moon-inner"></div>
+        </div>
+        <div class="preloader-text">Preparing your royal blessing...</div>
+        <div class="preloader-progress"><div class="preloader-progress-bar"></div></div>
+    </div>
+
+    <!-- CURTAINS -->
+    <div class="curtain-overlay" id="curtainOverlay">
+        <div class="pelmet">
+            <div class="pelmet-jewels">
+                <div class="pelmet-jewel jewel-ruby"></div>
+                <div class="pelmet-jewel jewel-emerald"></div>
+                <div class="pelmet-jewel jewel-sapphire"></div>
+                <div class="pelmet-jewel jewel-gold"></div>
+                <div class="pelmet-jewel jewel-sapphire"></div>
+                <div class="pelmet-jewel jewel-emerald"></div>
+                <div class="pelmet-jewel jewel-ruby"></div>
+            </div>
+        </div>
+        <div class="curtain-left">
+            <div class="curtain-fabric">
+                <div class="curtain-pattern"></div>
+                <div class="curtain-shadow"></div>
+                <div class="curtain-rope">
+                    <div class="tassel-assembly">
+                        <div class="tassel-top"></div>
+                        <div class="tassel-body">
+                            <div class="tassel-strand"></div>
+                            <div class="tassel-strand"></div>
+                            <div class="tassel-strand"></div>
+                            <div class="tassel-strand"></div>
+                            <div class="tassel-strand"></div>
+                            <div class="tassel-strand"></div>
+                            <div class="tassel-strand"></div>
+                            <div class="tassel-strand"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="curtain-right">
+            <div class="curtain-fabric">
+                <div class="curtain-pattern"></div>
+                <div class="curtain-shadow"></div>
+                <div class="curtain-rope">
+                    <div class="tassel-assembly">
+                        <div class="tassel-top"></div>
+                        <div class="tassel-body">
+                            <div class="tassel-strand"></div>
+                            <div class="tassel-strand"></div>
+                            <div class="tassel-strand"></div>
+                            <div class="tassel-strand"></div>
+                            <div class="tassel-strand"></div>
+                            <div class="tassel-strand"></div>
+                            <div class="tassel-strand"></div>
+                            <div class="tassel-strand"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button class="open-btn" id="openBtn" onclick="openCurtains()">
+                <div class="btn-orbit-outer">
+                    <div class="btn-ring"></div>
+                    <div class="btn-ring"></div>
+                    <div class="btn-ring"></div>
+                    <div class="orbit-gem"></div>
+                    <div class="orbit-gem"></div>
+                    <div class="orbit-gem"></div>
+                    <div class="orbit-gem"></div>
+                    <div class="btn-core">
+                        <span class="btn-moon-icon">🌙</span>
+                        <span class="btn-label">Open the Eid<br>Surprise</span>
+                        <span class="btn-sublabel">tap to reveal</span>
+                    </div>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- BURST -->
+    <div class="burst-layer" id="burstLayer"></div>
+
+    <!-- MAIN SCENE -->
+    <div class="main-scene" id="mainScene">
+        <div class="scene-bg"></div>
+
+        <!-- Nebulae -->
+        <div class="nebula nebula-1"></div>
+        <div class="nebula nebula-2"></div>
+        <div class="nebula nebula-3"></div>
+
+        <!-- Floating Arabic -->
+        <div class="float-arabic fa-1">﷽</div>
+        <div class="float-arabic fa-2">ﷺ</div>
+        <div class="float-arabic fa-3">☪</div>
+        <div class="float-arabic fa-4">﷽</div>
+
+        <!-- Stars -->
+        <div class="stars-layer" id="starsLayer"></div>
+
+        <!-- Gold dust -->
+        <div class="dust-layer"></div>
+
+        <!-- Particles -->
+        <div class="particles-layer" id="particlesLayer"></div>
+
+        <!-- Constellations -->
+        <svg class="constellation" id="constellation1" style="top:5%;left:5%;width:200px;height:150px" viewBox="0 0 200 150">
+            <line x1="30" y1="20" x2="90" y2="50"/><line x1="90" y1="50" x2="140" y2="30"/>
+            <line x1="140" y1="30" x2="170" y2="80"/><line x1="90" y1="50" x2="60" y2="110"/>
+            <circle cx="30" cy="20" r="2"/><circle cx="90" cy="50" r="2.5"/>
+            <circle cx="140" cy="30" r="2"/><circle cx="170" cy="80" r="1.5"/>
+            <circle cx="60" cy="110" r="2"/>
+        </svg>
+        <svg class="constellation" id="constellation2" style="top:15%;right:20%;width:150px;height:120px" viewBox="0 0 150 120">
+            <line x1="20" y1="60" x2="70" y2="20"/><line x1="70" y2="20" x2="120" y2="50"/>
+            <line x1="70" y1="20" x2="80" y2="90"/>
+            <circle cx="20" cy="60" r="2"/><circle cx="70" cy="20" r="2"/>
+            <circle cx="120" cy="50" r="1.5"/><circle cx="80" cy="90" r="2"/>
+        </svg>
+
+        <!-- Shooting Stars -->
+        <div id="shootingLayer"></div>
+
+        <!-- Moon -->
+        <div class="moon-wrapper" id="moonWrap">
+            <div class="moon-system">
+                <div class="moon-aura-outer"></div>
+                <div class="moon-aura-inner"></div>
+                <div class="moon-body"></div>
+                <div class="moon-star-symbol">✦</div>
+                <div class="moon-decoration md-1">✧</div>
+                <div class="moon-decoration md-2">✦</div>
+                <div class="moon-decoration md-3">✧</div>
+                <div class="moon-decoration md-4">⋆</div>
+                <div class="moon-decoration md-5">✧</div>
+            </div>
+        </div>
+
+        <!-- Lanterns -->
+        <div class="lanterns-layer" id="lanternsLayer"></div>
+
+        <!-- Fireworks -->
+        <div class="fw-layer" id="fwLayer"></div>
+
+        <!-- CONTENT -->
+        <div class="scene-content">
+            <div class="card-wrapper">
+                <div class="greeting-card" id="card">
+                    <div class="card-inner-pattern"></div>
+
+                    <div class="corner c-tl"><svg viewBox="0 0 55 55" fill="none"><path d="M2 53 L2 22 Q2 2 22 2 L53 2" stroke="#d4a853" stroke-width="1.5" opacity="0.6"/><path d="M8 53 L8 24 Q8 8 24 8 L53 8" stroke="#d4a853" stroke-width="0.5" opacity="0.3"/><circle cx="5" cy="5" r="2.5" fill="#d4a853" opacity="0.5"/><circle cx="2" cy="2" r="1" fill="#f0d48a" opacity="0.8"/></svg></div>
+                    <div class="corner c-tr"><svg viewBox="0 0 55 55" fill="none"><path d="M2 53 L2 22 Q2 2 22 2 L53 2" stroke="#d4a853" stroke-width="1.5" opacity="0.6"/><path d="M8 53 L8 24 Q8 8 24 8 L53 8" stroke="#d4a853" stroke-width="0.5" opacity="0.3"/><circle cx="5" cy="5" r="2.5" fill="#d4a853" opacity="0.5"/><circle cx="2" cy="2" r="1" fill="#f0d48a" opacity="0.8"/></svg></div>
+                    <div class="corner c-bl"><svg viewBox="0 0 55 55" fill="none"><path d="M2 53 L2 22 Q2 2 22 2 L53 2" stroke="#d4a853" stroke-width="1.5" opacity="0.6"/><path d="M8 53 L8 24 Q8 8 24 8 L53 8" stroke="#d4a853" stroke-width="0.5" opacity="0.3"/><circle cx="5" cy="5" r="2.5" fill="#d4a853" opacity="0.5"/><circle cx="2" cy="2" r="1" fill="#f0d48a" opacity="0.8"/></svg></div>
+                    <div class="corner c-br"><svg viewBox="0 0 55 55" fill="none"><path d="M2 53 L2 22 Q2 2 22 2 L53 2" stroke="#d4a853" stroke-width="1.5" opacity="0.6"/><path d="M8 53 L8 24 Q8 8 24 8 L53 8" stroke="#d4a853" stroke-width="0.5" opacity="0.3"/><circle cx="5" cy="5" r="2.5" fill="#d4a853" opacity="0.5"/><circle cx="2" cy="2" r="1" fill="#f0d48a" opacity="0.8"/></svg></div>
+
+                    <div class="card-content">
+                        <div class="bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+                        
+                        <div class="star-row">✦ ✧ ⋆ ✧ ✦</div>
+                        <div class="bismillah">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</div>
+
+                        <div class="divider">
+                            <div class="d-line d-line-l"></div>
+                            <div class="d-orn">
+                                <div class="d-dot"></div>
+                                <div class="d-star">✦</div>
+                                <div class="d-diamond"></div>
+                                <div class="d-star">✦</div>
+                                <div class="d-dot"></div>
+                            </div>
+                            <div class="d-line d-line-r"></div>
+                        </div>
+
+                        <div class="heading-wrapper">
+                            <h1 class="eid-heading">
+                                <span class="shimmer-text">Eid Mubarak</span>
+                            </h1>
+                        </div>
+                        <div class="eid-subtitle">Blessed Celebration</div>
+                        <div class="eid-arabic">عيد مبارك</div>
+                        <div class="eid-year">⟡ 1447 Hijri • 2026 ⟡</div>
+
+                        <div class="divider">
+                            <div class="d-line d-line-l"></div>
+                            <div class="d-orn">
+                                <div class="d-dot"></div>
+                                <div class="d-star">✦</div>
+                                <div class="d-diamond"></div>
+                                <div class="d-star">✦</div>
+                                <div class="d-dot"></div>
+                            </div>
+                            <div class="d-line d-line-r"></div>
+                        </div>
+
+                        <div class="dua-card">
+                            <div class="dua-quote dua-q-open">"</div>
+                            <div class="dua-quote dua-q-close">"</div>
+                            <div class="dua-icon">🤲</div>
+                            <div class="dua-label">—A Blessed Prayer—</div>
+                            <p class="dua-text">
+                               اللَّهُمَّ تَقَبَّلْ مِنَّا صَالِحَ الأَعْمَالِ، وَاغْفِرْ لَنَا وَلَكُمْ، وَبَلِّغْنَا وَإِيَّاكُمْ أَعْيَادًا عَدِيدَةً وَأَزْمِنَةً مَدِيدَةً.
+                            </p>
+                            <p class="dua-translation">
+                                "O Allah, accept from us our righteous deeds, forgive us and forgive all,
+                                and grant us many more celebrations and long blessed life."
+                            </p>
+                            <div class="bismillah">Its Humble request dua for my uncle</div>
+                            <p class="dua-text">
+                               اللَّهُمَّ يَا فَارِجَ الْهَمِّ وَكَاشِفَ الْغَمِّ، يَا مُجِيبَ دَعْوَةِ الْمُضْطَرِّ إِذَا دَعَاكَ، اللَّهُمَّ فَرِّجْ هَمَّ عَمِّي وَاكْشِفْ غَمَّهُ وَافْتَحْ لَهُ أَبْوَابَ رَحْمَتِكَ وَعَدْلِكَ، اللَّهُمَّ إِنْ كَانَ مَظْلُومًا فَانْصُرْهُ نَصْرًا عَزِيزًا وَاكْشِفِ الْحَقَّ وَأَظْهِرِ الْعَدْلَ وَاجْعَلْ لَهُ مِنْ كُلِّ ضِيقٍ مَخْرَجًا وَمِنْ كُلِّ هَمٍّ فَرَجًا وَارْزُقْهُ الصَّبْرَ وَالثَّبَاتَ، اللَّهُمَّ كَمَا فَرَّجْتَ عَنْ يُوسُفَ عَلَيْهِ السَّلَامُ مِنَ السِّجْنِ فَفَرِّجْ عَنْهُ فَرَجًا قَرِيبًا وَاجْعَلْ لَهُ نُورًا فِي ظُلْمَةِ السِّجْنِ وَحُرِّيَّةً قَرِيبَةً بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ.
+                            </p>
+                             <p class="dua-translation">
+                                O Allah, Reliever of distress and Remover of grief, O the One who answers the call of the desperate when they call upon You, relieve my uncle’s hardship, remove his sorrow, and open for him the doors of Your mercy and justice; if he is oppressed then grant him a powerful victory, reveal the truth and establish justice, make for him a way out of every difficulty and relief from every worry, grant him patience and steadfastness, and just as You freed Prophet Yusuf (peace be upon him) from prison, grant him a near relief, bring light into the darkness of his cell, and grant him freedom soon by Your mercy, O Most Merciful. 🤲
+                            </p>
+                        </div>
+
+                        <div class="divider">
+                            <div class="d-line d-line-l"></div>
+                            <div class="d-orn">
+                                <div class="d-dot"></div>
+                                <div class="d-star">✦</div>
+                                <div class="d-diamond"></div>
+                                <div class="d-star">✦</div>
+                                <div class="d-dot"></div>
+                            </div>
+                            <div class="d-line d-line-r"></div>
+                        </div>
+
+                        <div class="message-section">
+                            <div class="msg-label">
+                                <div class="msg-label-line"></div>
+                                With Love & Prayers
+                                <div class="msg-label-line"></div>
+                            </div>
+                            <p class="msg-text">
+                                <span class="sparkle">✨</span>
+                                Eid Mubarak from the bottom of
+                                <br>
+                                <span class="msg-name">AKEEL's</span>
+                                <br>
+                                Heart
+                                <span class="msg-heart">❤️</span>
+                                <span class="sparkle">✨</span>
+                            </p>
+                        </div>
+
+                        <div class="signature">
+                            <div class="sig-text">May every moment bring you joy</div>
+                            <div class="sig-verse">"وَوَجَدَكَ ضَآلّٗا فَهَدَىٰ" — Quran 93:7</div>
+                            <div class="sig-verse">"And He found you lost and guided you" — Quran 93:7</div>
+                            <div class="sig-year">✦ Eid al-Fitr 2026 ✦</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mosque -->
+        <div class="mosque-wrap">
+            <div class="mosque-atmosphere"></div>
+            <div class="mosque-fog"></div>
+            <svg class="mosque-svg" viewBox="0 0 1440 300" fill="none" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="mg" x1="720" y1="0" x2="720" y2="300">
+                        <stop offset="0" stop-color="#060c18"/>
+                        <stop offset="0.5" stop-color="#040810"/>
+                        <stop offset="1" stop-color="#020408"/>
+                    </linearGradient>
+                    <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="rgba(212,168,83,0.12)"/>
+                        <stop offset="1" stop-color="rgba(212,168,83,0.02)"/>
+                    </linearGradient>
+                </defs>
+                <rect x="0" y="215" width="1440" height="85" fill="url(#mg)"/>
+                <!-- Left tower -->
+                <rect x="100" y="85" width="24" height="130" fill="url(#mg)"/>
+                <path d="M98 85 L112 40 L126 85" fill="url(#mg)"/>
+                <circle cx="112" cy="37" r="5" fill="url(#mg)"/><line x1="112" y1="32" x2="112" y2="22" stroke="#0a1628" stroke-width="2"/>
+                <ellipse cx="112" cy="150" rx="6" ry="12" fill="url(#wg)"/>
+                <!-- Left dome -->
+                <rect x="220" y="155" width="140" height="60" fill="url(#mg)"/>
+                <path d="M220 155 Q220 100 290 80 Q360 100 360 155" fill="url(#mg)"/>
+                <ellipse cx="290" cy="130" rx="8" ry="14" fill="url(#wg)"/>
+                <ellipse cx="265" cy="140" rx="5" ry="9" fill="url(#wg)"/>
+                <ellipse cx="315" cy="140" rx="5" ry="9" fill="url(#wg)"/>
+                <!-- Left minaret -->
+                <rect x="400" y="65" width="18" height="150" fill="url(#mg)"/>
+                <path d="M398 65 L409 25 L420 65" fill="url(#mg)"/>
+                <circle cx="409" cy="22" r="4" fill="url(#mg)"/><line x1="409" y1="18" x2="409" y2="8" stroke="#0a1628" stroke-width="1.5"/>
+                <!-- Center dome -->
+                <rect x="480" y="180" width="480" height="35" fill="url(#mg)"/>
+                <path d="M480 180 Q480 60 720 20 Q960 60 960 180" fill="url(#mg)"/>
+                <!-- Center spire -->
+                <rect x="710" y="-20" width="20" height="40" fill="url(#mg)"/>
+                <path d="M708 -20 L720 -55 L732 -20" fill="url(#mg)"/>
+                <circle cx="720" cy="-58" r="6" fill="url(#mg)"/><line x1="720" y1="-64" x2="720" y2="-78" stroke="#0a1628" stroke-width="2"/>
+                <!-- Center windows -->
+                <ellipse cx="720" cy="120" rx="16" ry="25" fill="url(#wg)"/>
+                <ellipse cx="675" cy="135" rx="11" ry="18" fill="url(#wg)"/>
+                <ellipse cx="765" cy="135" rx="11" ry="18" fill="url(#wg)"/>
+                <ellipse cx="630" cy="150" rx="8" ry="13" fill="url(#wg)"/>
+                <ellipse cx="810" cy="150" rx="8" ry="13" fill="url(#wg)"/>
+                <ellipse cx="590" cy="160" rx="6" ry="10" fill="url(#wg)"/>
+                <ellipse cx="850" cy="160" rx="6" ry="10" fill="url(#wg)"/>
+                <!-- Right minaret -->
+                <rect x="1022" y="65" width="18" height="150" fill="url(#mg)"/>
+                <path d="M1020 65 L1031 25 L1042 65" fill="url(#mg)"/>
+                <circle cx="1031" cy="22" r="4" fill="url(#mg)"/><line x1="1031" y1="18" x2="1031" y2="8" stroke="#0a1628" stroke-width="1.5"/>
+                <!-- Right dome -->
+                <rect x="1080" y="155" width="140" height="60" fill="url(#mg)"/>
+                <path d="M1080 155 Q1080 100 1150 80 Q1220 100 1220 155" fill="url(#mg)"/>
+                <ellipse cx="1150" cy="130" rx="8" ry="14" fill="url(#wg)"/>
+                <!-- Right tower -->
+                <rect x="1316" y="85" width="24" height="130" fill="url(#mg)"/>
+                <path d="M1314 85 L1328 40 L1342 85" fill="url(#mg)"/>
+                <circle cx="1328" cy="37" r="5" fill="url(#mg)"/><line x1="1328" y1="32" x2="1328" y2="22" stroke="#0a1628" stroke-width="2"/>
+                <ellipse cx="1328" cy="150" rx="6" ry="12" fill="url(#wg)"/>
+                <!-- Side structures -->
+                <rect x="15" y="175" width="65" height="40" fill="url(#mg)"/>
+                <path d="M15 175 Q15 155 47 142 Q80 155 80 175" fill="url(#mg)"/>
+                <rect x="1360" y="175" width="65" height="40" fill="url(#mg)"/>
+                <path d="M1360 175 Q1360 155 1392 142 Q1425 155 1425 175" fill="url(#mg)"/>
+                <!-- Arches -->
+                <path d="M520 215 Q520 200 540 193 Q560 200 560 215" stroke="rgba(212,168,83,0.05)" fill="none" stroke-width="0.5"/>
+                <path d="M580 215 Q580 200 600 193 Q620 200 620 215" stroke="rgba(212,168,83,0.05)" fill="none" stroke-width="0.5"/>
+                <path d="M820 215 Q820 200 840 193 Q860 200 860 215" stroke="rgba(212,168,83,0.05)" fill="none" stroke-width="0.5"/>
+                <path d="M880 215 Q880 200 900 193 Q920 200 920 215" stroke="rgba(212,168,83,0.05)" fill="none" stroke-width="0.5"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Audio -->
+    <button class="audio-btn" id="audioBtn" onclick="toggleAudio()">
+        <div class="a-bars">
+            <div class="a-bar" style="height:3px"></div>
+            <div class="a-bar" style="height:3px"></div>
+            <div class="a-bar" style="height:3px"></div>
+            <div class="a-bar" style="height:3px"></div>
+            <div class="a-bar" style="height:3px"></div>
+        </div>
+    </button>
+
+    <script>
+        // ===== PRELOADER =====
+        window.addEventListener('load',()=>{
+            setTimeout(()=>document.getElementById('preloader').classList.add('hidden'),2200)
+        });
+
+        // ===== STARS =====
+        function genStars(){
+            const c=document.getElementById('starsLayer');
+            const n=window.innerWidth<768?120:250;
+            for(let i=0;i<n;i++){
+                const s=document.createElement('div');
+                s.classList.add('star');
+                const sz=Math.random()*3+0.5;
+                if(Math.random()>0.92) s.classList.add('star-cross');
+                else if(Math.random()>0.85) s.classList.add('star-glow');
+                s.style.width=sz+'px';s.style.height=sz+'px';
+                s.style.left=Math.random()*100+'%';
+                s.style.top=Math.random()*65+'%';
+                s.style.setProperty('--d',(Math.random()*4+2)+'s');
+                s.style.setProperty('--del',(Math.random()*6)+'s');
+                s.style.setProperty('--mo',(Math.random()*0.3+0.1).toString());
+                c.appendChild(s)
+            }
+        }
+
+        // ===== LANTERNS (Dynamic) =====
+        function genLanterns(){
+            const c=document.getElementById('lanternsLayer');
+            const configs=[
+                {cls:'l1',str:50,w:44,h:72,glow:'28px','gh':'40px',fs:'2.3s'},
+                {cls:'l2',str:70,w:32,h:52,glow:'18px','gh':'26px',fs:'1.8s'},
+                {cls:'l3',str:55,w:44,h:72,glow:'28px','gh':'40px',fs:'2.1s'},
+                {cls:'l4',str:80,w:38,h:62,glow:'22px','gh':'32px',fs:'2.5s'},
+                {cls:'l5',str:90,w:32,h:52,glow:'18px','gh':'26px',fs:'1.9s'},
+                {cls:'l6',str:65,w:38,h:62,glow:'22px','gh':'32px',fs:'2.2s'},
+                {cls:'l7',str:100,w:32,h:52,glow:'18px','gh':'26px',fs:'2.7s'},
+                {cls:'l8',str:55,w:44,h:72,glow:'28px','gh':'40px',fs:'2s'},
+                {cls:'l9',str:85,w:32,h:52,glow:'18px','gh':'26px',fs:'2.4s'},
+                {cls:'l10',str:60,w:38,h:62,glow:'22px','gh':'32px',fs:'2.6s'}
+            ];
+            configs.forEach(cf=>{
+                const l=document.createElement('div');
+                l.className='lantern '+cf.cls;
+                l.innerHTML=`
+                    <div class="lan-string" style="height:${cf.str}px"></div>
+                    <div class="lan-body" style="width:${cf.w}px;height:${cf.h}px">
+                        <svg viewBox="0 0 44 72" fill="none">
+                            <ellipse cx="22" cy="8" rx="9" ry="5" fill="#b8860b" stroke="#d4a853" stroke-width="0.5"/>
+                            <path d="M7 8 C7 8,2 32,7 55 C10 65,34 65,37 55 C42 32,37 8,37 8" fill="rgba(212,168,83,0.12)" stroke="#d4a853" stroke-width="0.8"/>
+                            <path d="M13 8 L10 55" stroke="rgba(212,168,83,0.2)" stroke-width="0.4"/>
+                            <path d="M22 8 L22 60" stroke="rgba(212,168,83,0.25)" stroke-width="0.4"/>
+                            <path d="M31 8 L34 55" stroke="rgba(212,168,83,0.2)" stroke-width="0.4"/>
+                            <path d="M7 25 Q22 28,37 25" stroke="rgba(212,168,83,0.12)" stroke-width="0.3" fill="none"/>
+                            <path d="M5 40 Q22 43,39 40" stroke="rgba(212,168,83,0.12)" stroke-width="0.3" fill="none"/>
+                            <ellipse cx="22" cy="60" rx="11" ry="3.5" fill="#b8860b" stroke="#d4a853" stroke-width="0.5"/>
+                            <circle cx="22" cy="66" r="2.5" fill="#d4a853"/>
+                        </svg>
+                        <div class="lan-glow" style="width:${cf.glow};height:${cf.gh};--fs:${cf.fs}"></div>
+                        <div class="lan-cone"></div>
+                    </div>`;
+                c.appendChild(l)
+            })
+        }
+
+        // ===== PARTICLES =====
+        function genParticles(){
+            const c=document.getElementById('particlesLayer');
+            const n=window.innerWidth<768?35:80;
+            const types=['ptcl-gold','ptcl-gold','ptcl-gold','ptcl-white','ptcl-white','ptcl-rose','ptcl-emerald'];
+            for(let i=0;i<n;i++){
+                const p=document.createElement('div');
+                p.className='ptcl '+types[Math.floor(Math.random()*types.length)];
+                const sz=Math.random()*6+1.5;
+                const d1=Math.random()*120-60;
+                p.style.width=sz+'px';p.style.height=sz+'px';
+                p.style.left=Math.random()*100+'%';
+                p.style.setProperty('--fd',(Math.random()*20+12)+'s');
+                p.style.setProperty('--fdel',(Math.random()*20)+'s');
+                p.style.setProperty('--dm',(d1*0.3)+'px');
+                p.style.setProperty('--d1',(d1*0.6)+'px');
+                p.style.setProperty('--d2',d1+'px');
+                p.style.setProperty('--mo',(Math.random()*0.4+0.4).toString());
+                c.appendChild(p)
+            }
+        }
+
+        // ===== SHOOTING STARS =====
+        function shootStar(){
+            const s=document.createElement('div');
+            s.className='shooting-star';
+            s.style.left=Math.random()*60+'%';
+            s.style.top=Math.random()*25+'%';
+            const angle=Math.random()*25+15;
+            const dist=Math.random()*350+200;
+            const dy=dist*Math.tan(angle*Math.PI/180);
+            s.style.setProperty('--angle',angle+'deg');
+            s.style.setProperty('--distance',dist+'px');
+            s.style.setProperty('--distanceY',dy+'px');
+            s.style.width=(Math.random()*100+80)+'px';
+            s.style.animation=`shootingStar ${Math.random()*0.8+0.6}s ease-out forwards`;
+            document.getElementById('shootingLayer').appendChild(s);
+            const kf=document.createElement('style');
+            kf.textContent=`@keyframes shootingStar{0%{transform:translateX(0)translateY(0)rotate(${angle}deg);opacity:0}5%{opacity:1}70%{opacity:0.8}100%{transform:translateX(${dist}px)translateY(${dy}px)rotate(${angle}deg);opacity:0}}`;
+            document.head.appendChild(kf);
+            setTimeout(()=>{s.remove();kf.remove()},2000)
+        }
+
+        // ===== BURST =====
+        function doBurst(){
+            const c=document.getElementById('burstLayer');
+            c.classList.add('active');
+            const cx=window.innerWidth/2,cy=window.innerHeight/2;
+            const colors=['#fff5cc','#f0d48a','#d4a853','#ffffff','#e8b4a0','#ffd700','#5dff9e','#6bc5ff'];
+            for(let i=0;i<150;i++){
+                const p=document.createElement('div');
+                p.className='burst-p';
+                const sz=Math.random()*12+2;
+                const a=(Math.PI*2*i)/150+(Math.random()*0.3-0.15);
+                const d=Math.random()*700+100;
+                p.style.width=sz+'px';p.style.height=sz+'px';
+                p.style.left=cx+'px';p.style.top=cy+'px';
+                p.style.setProperty('--bx',Math.cos(a)*d+'px');
+                p.style.setProperty('--by',Math.sin(a)*d+'px');
+                p.style.setProperty('--bd',(Math.random()*1.5+1)+'s');
+                const clr=colors[Math.floor(Math.random()*colors.length)];
+                p.style.background=`radial-gradient(circle,${clr},transparent)`;
+                p.style.boxShadow=`0 0 ${sz*3}px ${clr}`;
+                c.appendChild(p)
+            }
+            setTimeout(()=>{c.classList.remove('active');c.innerHTML=''},4500)
+        }
+
+        // ===== FIREWORKS =====
+        let fwC=0;
+        function firework(){
+            const c=document.getElementById('fwLayer');
+            const x=Math.random()*80+10,y=Math.random()*35+5;
+            const colors=['#d4a853','#f0d48a','#fff5cc','#ffd700','#fff','#e8b4a0','#ff6b8a','#5dff9e','#6bc5ff'];
+            const fw=document.createElement('div');
+            fw.style.cssText=`position:absolute;left:${x}%;top:${y}%;width:4px;height:4px`;
+
+            const rings=[
+                {count:10,minD:15,maxD:35},
+                {count:16,minD:40,maxD:70},
+                {count:22,minD:75,maxD:110}
+            ];
+            const ss=document.createElement('style');
+            let css='';
+            rings.forEach((ring)=>{
+                for(let i=0;i<ring.count;i++){
+                    const sp=document.createElement('div');
+                    const a=(Math.PI*2*i)/ring.count+(Math.random()*0.2-0.1);
+                    const d=Math.random()*(ring.maxD-ring.minD)+ring.minD;
+                    const tx=Math.cos(a)*d,ty=Math.sin(a)*d;
+                    const clr=colors[Math.floor(Math.random()*colors.length)];
+                    const sz=Math.random()*4+2;
+                    const kn=`fwk${fwC++}`;
+                    css+=`@keyframes ${kn}{0%{transform:translate(0,0)scale(1);opacity:1}60%{opacity:0.8}100%{transform:translate(${tx}px,${ty+10}px)scale(0);opacity:0}}`;
+                    sp.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;border-radius:50%;background:${clr};box-shadow:0 0 ${sz*2}px ${clr},0 0 ${sz*4}px ${clr};animation:${kn} ${Math.random()*0.5+0.7}s ease-out forwards`;
+                    fw.appendChild(sp)
+                }
+            });
+            ss.textContent=css;
+            document.head.appendChild(ss);
+            c.appendChild(fw);
+            setTimeout(()=>{fw.remove();ss.remove()},2500)
+        }
+
+        function startFireworks(){
+            for(let i=0;i<8;i++) setTimeout(()=>firework(),1800+i*350);
+            setInterval(()=>{
+                firework();
+                if(Math.random()>0.5) setTimeout(()=>firework(),250);
+                if(Math.random()>0.7) setTimeout(()=>firework(),500)
+            },2200)
+        }
+
+        function startShooting(){
+            setInterval(()=>{if(Math.random()>0.4) shootStar()},3500)
+        }
+
+        // ===== PARALLAX =====
+        let mx=0,my=0,cmx=0,cmy=0;
+        document.addEventListener('mousemove',e=>{
+            mx=(e.clientX/innerWidth-0.5)*2;
+            my=(e.clientY/innerHeight-0.5)*2
+        });
+        function parallax(){
+            cmx+=(mx-cmx)*0.04;cmy+=(my-cmy)*0.04;
+            const m=document.getElementById('moonWrap');
+            if(m) m.style.transform=`translate(${cmx*-20}px,${cmy*-12}px)`;
+            const cd=document.getElementById('card');
+            if(cd&&cd.classList.contains('visible')){
+                cd.style.transform=`perspective(1200px)rotateY(${cmx*2.5}deg)rotateX(${cmy*-2}deg)`
+            }
+            requestAnimationFrame(parallax)
+        }
+
+        // ===== CARD STAGGER =====
+        function staggerCard(){
+            const el=document.querySelector('.card-content');
+            if(!el) return;
+            [...el.children].forEach((ch,i)=>{
+                ch.style.opacity='0';
+                ch.style.transform='translateY(25px)';
+                ch.style.transition=`opacity 0.9s ease ${0.3+i*0.12}s,transform 0.9s ease ${0.3+i*0.12}s`;
+                requestAnimationFrame(()=>{
+                    ch.style.opacity='1';ch.style.transform='translateY(0)'
+                })
+            })
+        }
+
+        // ===== AUDIO =====
+        let actx=null,playing=false;
+        function chime(){
+            if(!actx) actx=new(window.AudioContext||window.webkitAudioContext)();
+            const notes=[392,523.25,659.25,783.99,1046.50,783.99,659.25,523.25];
+            const now=actx.currentTime;
+            notes.forEach((f,i)=>{
+                const o=actx.createOscillator();
+                const g=actx.createGain();
+                o.type='sine';o.frequency.value=f;
+                g.gain.setValueAtTime(0,now+i*0.25);
+                g.gain.linearRampToValueAtTime(0.05,now+i*0.25+0.04);
+                g.gain.exponentialRampToValueAtTime(0.001,now+i*0.25+0.9);
+                o.connect(g);g.connect(actx.destination);
+                o.start(now+i*0.25);o.stop(now+i*0.25+1.2)
+            })
+        }
+        function toggleAudio(){
+            const b=document.getElementById('audioBtn');
+            playing=!playing;b.classList.toggle('on',playing);
+            if(playing) chime()
+        }
+
+        // ===== OPEN =====
+        function openCurtains(){
+            const ov=document.getElementById('curtainOverlay');
+            const sc=document.getElementById('mainScene');
+            const cd=document.getElementById('card');
+            const ab=document.getElementById('audioBtn');
+
+            ov.classList.add('open');
+            setTimeout(()=>doBurst(),400);
+            setTimeout(()=>sc.classList.add('visible'),800);
+            setTimeout(()=>{cd.classList.add('visible');staggerCard()},1500);
+            setTimeout(()=>ab.classList.add('show'),3000);
+            startFireworks();
+            startShooting();
+            setTimeout(()=>{
+                try{chime();document.getElementById('audioBtn').classList.add('on');playing=true}catch(e){}
+            },2500);
+            setTimeout(()=>{ov.classList.add('hidden');document.body.style.overflow='auto'},3500)
+        }
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded',()=>{
+            genStars();genLanterns();genParticles();parallax()
+        })
+    </script>
+</body>
+</html>
